@@ -439,7 +439,7 @@ body.f>header.top{padding-top:14px}
 .tdots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.8);box-shadow:0 0 0 1px rgba(0,0,0,.35)}.tdots i.on{background:var(--tape)}
 .ph img.ld{opacity:.5}
 
-html{scroll-behavior:smooth}.xt section,#fg section{scroll-margin-top:72px}.emv button,.pchips button,.bpre button,.fst,.fplay,.step button{font-family:inherit}
+html{scroll-behavior:smooth}header.top{position:sticky;z-index:40;top:var(--ht,0px)}header.top .tabs{background:inherit}html{scroll-padding-top:calc(var(--tabh,56px) + 64px)}.xt section,#fg section{scroll-margin-top:72px}.emv button,.pchips button,.bpre button,.fst,.fplay,.step button{font-family:inherit}
 #sprog{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--amber);transform-origin:0 50%;transform:scaleX(0);z-index:99;pointer-events:none}
 @keyframes tabin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .tabin{animation:tabin .45s cubic-bezier(.2,.7,.2,1) both}
@@ -453,7 +453,7 @@ button:active{transform:scale(.97)}
 details::details-content{transition:height .35s ease,content-visibility .35s allow-discrete;height:0;overflow:clip}
 details[open]::details-content{height:auto}
 summary{transition:color .2s}
-.xtoc{position:sticky;top:0;z-index:20;background:var(--bg);padding:10px 0;margin-bottom:8px}
+.xtoc{position:sticky;top:var(--tabh,0px);z-index:20;background:var(--bg);padding:10px 0;margin-bottom:8px}
 .xtoc a,#fg .toc a{transition:background .25s,color .25s,border-color .25s}
 .xtoc a[aria-current=true],#fg .toc a[aria-current=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 #gantt .gt i{transform:scaleX(0);transform-origin:0 50%;transition:transform .9s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
@@ -1925,6 +1925,7 @@ const set=t=>{if(t==='auto')delete r.dataset.theme;else r.dataset.theme=t;b.inne
 set(r.dataset.theme||'auto');b.onclick=()=>set(N[r.dataset.theme||'auto'])})();</script>
 <div id="sprog"></div><script>
 (()=>{
+const hd=document.querySelector('header.top'),tb=hd&&hd.querySelector('.tabs');const pin=()=>{if(!hd||!tb)return;const th=tb.offsetHeight+10;document.documentElement.style.setProperty('--ht',-(hd.offsetHeight-th)+'px');document.documentElement.style.setProperty('--tabh',th+'px')};pin();addEventListener('resize',pin);addEventListener('load',pin);if(hd)new ResizeObserver(pin).observe(hd);
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $=id=>document.getElementById(id);
 // scroll progress
