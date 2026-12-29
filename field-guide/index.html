@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Event Production Field Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work reference for producers, hosts and vendors in India
+   IDEA a metro map: the event's life is one line, every chapter is a station on it
+   PICTURE the lifecycle line across the first screen, stations clickable, chapters below as stops
+   COLOUR white ground, black ink; line colours red #e6261f (safety), blue #0a5cff (tech), amber #ffb400 (people and F&B), green #00a05a (planning); night #0e1116
+   TYPE Figtree 800 + Figtree
+   LAYOUT laptop: title band, full-width line, chapters as bands with text beside graphic; phone: line turns vertical, everything stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#111318,#eef0f3);--mut:light-dark(#555b66,#a2a9b4);--line:light-dark(#e2e4e8,#262b33);--soft:light-dark(#f3f4f6,#171b22);--red:#e6261f;--blue:light-dark(#0a5cff,#4d8bff);--amber:#ffb400;--green:#00a05a}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-underline-offset:3px}
+img{max-width:100%;display:block}
+.band{padding-block:clamp(30px,4.5vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px);border-top:1px solid var(--line)}
+.in{max-width:1240px;margin:0 auto}
+h1{font:800 clamp(34px,5.4vw,58px)/1.04 Figtree,sans-serif;letter-spacing:-.02em;margin:0;max-width:16ch}
+h2{font:800 clamp(28px,3.6vw,40px)/1.08 Figtree,sans-serif;letter-spacing:-.02em;margin:0 0 6px}
+h3{font:800 20px/1.25 Figtree,sans-serif;margin:22px 0 6px}
+p{margin:0 0 12px;max-width:68ch}
+.lede{font-size:clamp(17px,1.6vw,19px);color:var(--mut);max-width:62ch;margin-top:14px}
+.top{padding-top:clamp(28px,4vw,56px);padding-bottom:10px;border-top:0}
+.tophead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+.figs{display:flex;gap:22px;flex-wrap:wrap}
+.figs div{display:grid}
+.figs b{font:800 34px/1 Figtree,sans-serif}
+.figs span{font-size:14px;color:var(--mut)}
+.metro{margin-top:22px;overflow-x:auto}
+.metro svg{display:block;width:100%;height:auto}
+.metro a{cursor:pointer}
+.metro a:hover circle.st{stroke-width:7}
+.metro a:focus-visible{outline:3px solid var(--amber)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mut);margin-top:8px}
+.legend i{display:inline-block;width:22px;height:6px;border-radius:3px;margin-right:6px;vertical-align:middle}
+nav.toc{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:8px max(5vw,16px)}
+nav.toc div{max-width:1240px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+nav.toc a{flex:none;text-decoration:none;font-weight:600;font-size:14px;padding:7px 12px;border-radius:99px;border:1.5px solid var(--line);white-space:nowrap}
+nav.toc a:hover{border-color:var(--ink)}
+.kick{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:15px;margin-bottom:8px}
+.kick i{width:30px;height:30px;border-radius:50%;border:6px solid currentColor;background:var(--bg)}
+.c-green{color:var(--green)}.c-blue{color:var(--blue)}.c-red{color:var(--red)}.c-amber{color:#c98a00}
+.two{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start;margin-top:18px}
+.two.rev{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}
+.diag{overflow-x:auto;border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--bg)}
+.diag svg{display:block;width:100%;height:auto}
+.diag.wide svg{min-width:640px}
+figcaption{font-size:14px;color:var(--mut);margin-top:8px}
+.phs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}
+.phs figure{margin:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg)}
+.phs .pi{aspect-ratio:4/3;background:#fff;display:grid;place-items:center}
+.phs img{width:100%;height:100%;object-fit:contain}
+.phs figcaption{margin:0;padding:8px 10px 10px;font-size:13px;line-height:1.35}
+.phs figcaption b{display:block;color:var(--ink);font-size:14px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:16px 0}
+.fact{background:var(--soft);border-radius:10px;padding:14px 16px}
+.fact b{display:block;font:800 30px/1.05 Figtree,sans-serif;margin-bottom:4px}
+.fact span{font-size:15px}
+.fact small{display:block;font-size:13px;color:var(--mut);margin-top:6px}
+ul.ck{list-style:none;padding:0;margin:8px 0 14px}
+ul.ck li{position:relative;padding-left:26px;margin:0 0 8px;max-width:66ch}
+ul.ck li::before{content:"";position:absolute;left:3px;top:.5em;width:11px;height:11px;border-radius:50%;border:3px solid currentColor;color:var(--line)}
+.c-green ul.ck li::before{color:var(--green)}
+.warn{border-left:5px solid var(--red);padding:6px 0 6px 14px;margin:12px 0;max-width:70ch}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0}
+th{text-align:left;font-weight:800;border-bottom:2px solid var(--ink);padding:8px 10px 6px}
+td{border-bottom:1px solid var(--line);padding:8px 10px;vertical-align:top}
+td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
+.tool{border:2px solid var(--ink);border-radius:12px;padding:16px;margin-top:18px}
+.tool h3{margin:0 0 10px}
+.ti{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.tool label{display:grid;gap:4px;font-size:14px;font-weight:600}
+.tool input,.tool select{font:16px Figtree,sans-serif;padding:9px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px}
+.tool input:focus,.tool select:focus{outline:3px solid var(--amber);outline-offset:1px}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:12px}
+.out div{background:var(--soft);border-radius:8px;padding:10px 12px}
+.out b{display:block;font:800 28px/1.05 Figtree,sans-serif;white-space:nowrap}
+.out small{font-size:13px;color:var(--mut)}
+.fn{font-size:13px;color:var(--mut);margin:10px 0 0}
+.gantt{margin-top:16px;display:grid;gap:6px}
+.gr{display:grid;grid-template-columns:minmax(110px,190px) minmax(0,1fr);gap:10px;align-items:center;font-size:14px}
+.gt{position:relative;height:22px;background:var(--soft);border-radius:4px}
+.gt i{position:absolute;top:0;bottom:0;border-radius:4px}
+.gax{display:grid;grid-template-columns:minmax(110px,190px) minmax(0,1fr);gap:10px;font-size:12.5px;color:var(--mut)}
+.gax div:last-child{display:flex;justify-content:space-between}
+.sched{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:0}
+.sched li{display:grid;grid-template-columns:86px minmax(0,1fr);gap:14px;padding:10px 0;border-top:1px solid var(--line)}
+.sched time{font:800 22px/1.1 Figtree,sans-serif;white-space:nowrap}
+.sched b{display:block}
+.sched span{color:var(--mut);font-size:15px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px;margin-top:16px}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.card h4{margin:0 0 4px;font-size:18px}
+.card p{font-size:15px;margin:0 0 8px}
+.card dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;font-size:14px}
+.card dt{font-weight:600;color:var(--mut)}
+.card dd{margin:0}
+.case{border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:6px}
+.case .tag{justify-self:start;font-size:13px;font-weight:800;padding:2px 9px;border-radius:99px;color:#fff}
+.case h4{margin:0;font-size:19px}
+.case p{font-size:15px;margin:0}
+.case .src{font-size:13px;color:var(--mut)}
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-top:14px}
+.vids a{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:center;text-decoration:none;border:1px solid var(--line);border-radius:10px;padding:12px}
+.vids a:hover{border-color:var(--ink)}
+.vids .pl{width:40px;height:40px;border-radius:50%;background:var(--red);display:grid;place-items:center}
+.vids .pl::after{content:"";border-left:13px solid #fff;border-top:8px solid transparent;border-bottom:8px solid transparent;margin-left:4px}
+.vids .rd{background:var(--ink)}
+.vids .rd::after{content:"";border:0;width:14px;height:16px;border:2.5px solid var(--bg);border-radius:2px;margin:0}
+.vids b{display:block;font-size:15px;line-height:1.3}
+.vids span{font-size:13px;color:var(--mut)}
+.gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:4px 24px;margin-top:12px}
+.gloss div{border-top:1px solid var(--line);padding:8px 0}
+.gloss b{display:block}
+.gloss span{font-size:15px;color:var(--mut)}
+.copy{font:600 14px Figtree,sans-serif;min-height:40px;padding:0 14px;border-radius:8px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+.src{font-size:13px;color:var(--mut);margin-top:8px}
+.src a{color:var(--mut)}
+footer{border-top:1px solid var(--line);padding:28px max(5vw,16px) 48px;color:var(--mut);font-size:14px}
+svg text{font-family:Figtree,sans-serif}
+@media(max-width:860px){.two,.two.rev{grid-template-columns:minmax(0,1fr)}.tophead{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.phs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 5px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);font-weight:600;color:var(--mut);flex:none}.sched li{grid-template-columns:70px minmax(0,1fr)}.sched time{font-size:18px}.gr,.gax{grid-template-columns:96px minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="band top"><div class="in">
+<div class="tophead">
+<div><h1>Event production field guide, India</h1>
+<p class="lede">How an event goes from a one-line brief to a clean venue handover: the plan, the people, the kit, the numbers, the permits, and what the big shows teach us. Every number links to where it came from.</p></div>
+<div class="figs"><div><b>16</b><span>chapters</span></div><div><b>6</b><span>calculators</span></div><div><b>12</b><span>diagrams</span></div></div>
+</div>
+<div class="metro"><svg id="metro" viewBox="0 0 1240 250" role="img" aria-label="The event lifecycle as one line: brief, plan, permits, book, build, show, strike, review. Each station links to its chapter."></svg></div>
+<div class="legend"><span><i style="background:var(--green)"></i>Planning</span><span><i style="background:var(--blue)"></i>Technical</span><span><i style="background:var(--amber)"></i>People, food, print</span><span><i style="background:var(--red)"></i>Safety</span></div>
+</div></header>
+
+<nav class="toc" aria-label="Chapters"><div>
+<a href="#timeline">Timeline</a><a href="#formats">Formats</a><a href="#team">Team</a><a href="#venue">Venue &amp; capacity</a><a href="#layouts">Layouts</a><a href="#site">Site plan</a><a href="#screens">Stage &amp; screens</a><a href="#sound">Sound</a><a href="#light">Light</a><a href="#power">Power</a><a href="#stream">Hybrid</a><a href="#entry">Entry</a><a href="#safety">Safety &amp; permits</a><a href="#food">Food</a><a href="#print">Print &amp; merch</a><a href="#day">Show day</a><a href="#learn">Watch &amp; read</a>
+</div></nav>
+
+<section class="band" id="timeline"><div class="in">
+<div class="kick c-green"><i></i>Plan</div>
+<h2>Work backwards from the show, twelve weeks out</h2>
+<p>Each bar is when that work stream is live. Weeks are suggested working targets for a mid-size event, not vendor quotes. Outdoor sites, permits and big shows need more time.</p>
+<div class="gantt" id="gantt"></div>
+<div class="two" style="margin-top:28px">
+<div>
+<h3>Plan for the room you will actually get</h3>
+<p>RSVPs overstate the room. Plan food, chairs and staff on the expected show-up, then scan everyone at the door so the next event uses your own rate.</p>
+<div class="facts"><div class="fact"><b>~28%</b><span>median no-show at free events</span><small>About 17% at paid events. <a href="https://pheedloop.com/blog/event-data-lab-report-5">PheedLoop data</a></small></div><div class="fact"><b>25–40%</b><span>to plan on for a first free event</span><small><a href="https://www.tickpick.com/blog/organizer/reduce-no-shows-free-events">TickPick</a></small></div></div>
+<p>Remind people at one week, 72 hours and 24 hours, and send a calendar invite the moment they register (<a href="https://www.addevent.com/blog/why-people-register-for-your-events-but-never-show-up">AddEvent</a>).</p>
+</div>
+<div class="tool" id="tRsvp"><h3>RSVPs to expected room</h3>
+<div class="ti"><label for="rN">RSVPs<input id="rN" type="number" min="0" inputmode="numeric" value="250"></label><label for="rT">Ticket<select id="rT"><option value="free">Free</option><option value="paid">Paid</option></select></label></div>
+<div class="out" id="rO"></div><p class="fn">Free: median 28%, first event 25–40%. Paid: median 17%.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="formats"><div class="in">
+<div class="kick c-green"><i></i>Brief</div>
+<h2>Each format needs a different build</h2>
+<p>Pick the format first. It decides the layout, the kit list and the crew. These are starting kits; scale them to the room.</p>
+<div class="cards" id="fmt"></div>
+</div></section>
+
+<section class="band" id="team"><div class="in">
+<div class="kick c-amber"><i></i>People</div>
+<h2>One person calls the show, everyone else answers to a channel</h2>
+<div class="two">
+<div class="diag"><svg viewBox="0 0 680 330" role="img" aria-label="Event crew structure: event lead over production manager, guest experience lead and partner lead; production manager over stage manager and technical leads; stage manager calls cues to sound, light, video and stage crew.">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="currentColor"/></marker></defs>
+<g fill="none" stroke="currentColor" stroke-width="1.6">
+<path d="M340 52V80H120V104M340 80V104M340 80H560V104"/>
+<path d="M340 140V168H180V192M340 168V192M340 168H500V192"/>
+<path d="M340 228V250" marker-end="url(#ar)"/>
+</g>
+<g font-size="13" text-anchor="middle">
+<rect x="250" y="16" width="180" height="36" rx="8" fill="var(--green)"/><text x="340" y="39" fill="#fff" font-weight="800">Event lead</text>
+<rect x="40" y="104" width="160" height="36" rx="8" fill="var(--amber)"/><text x="120" y="127" fill="#111" font-weight="700">Guest experience</text>
+<rect x="260" y="104" width="160" height="36" rx="8" fill="var(--blue)"/><text x="340" y="127" fill="#fff" font-weight="700">Production manager</text>
+<rect x="480" y="104" width="160" height="36" rx="8" fill="var(--amber)"/><text x="560" y="127" fill="#111" font-weight="700">Partners &amp; talent</text>
+<rect x="100" y="192" width="160" height="36" rx="8" fill="none" stroke="var(--blue)" stroke-width="2"/><text x="180" y="215" fill="currentColor">Technical leads</text>
+<rect x="260" y="192" width="160" height="36" rx="8" fill="var(--blue)"/><text x="340" y="215" fill="#fff" font-weight="800">Stage manager</text>
+<rect x="420" y="192" width="160" height="36" rx="8" fill="none" stroke="var(--red)" stroke-width="2"/><text x="500" y="215" fill="currentColor">Safety &amp; security</text>
+<text x="340" y="272" fill="currentColor" font-weight="700">calls: Warning → Standby → Go</text>
+<g fill="currentColor"><text x="130" y="306">Sound</text><text x="250" y="306">Lights</text><text x="370" y="306">Video</text><text x="490" y="306">Stage crew</text><text x="600" y="306">Host</text></g>
+<path d="M90 286H640" stroke="currentColor" stroke-dasharray="4 4" fill="none"/>
+</g></svg>
+<figcaption>Guest experience covers registration, hosts, volunteers and F&amp;B on the floor.</figcaption></div>
+<div>
+<p>The stage manager owns the run-of-show and calls every cue. Cues go in three beats: a warning, a standby, then go. Operators wait for the word before they act (<a href="https://en.wikipedia.org/wiki/Cue_(theatrical)">Wikipedia: Cue</a>).</p>
+<h3>Radio channel plan</h3>
+<div class="scroll"><table><thead><tr><th>Ch</th><th>Who</th><th>Use it for</th></tr></thead><tbody>
+<tr><td class="n">1</td><td>Event lead, PM, SM, safety</td><td>Decisions and incidents only</td></tr>
+<tr><td class="n">2</td><td>Production and tech crew</td><td>Load-in, cues off headset, fixes</td></tr>
+<tr><td class="n">3</td><td>Registration, hosts, volunteers</td><td>Queues, guests, walk-ins</td></tr>
+<tr><td class="n">4</td><td>Security and medical</td><td>Crowd, gates, first aid</td></tr>
+<tr><td class="n">5</td><td>F&amp;B and housekeeping</td><td>Refills, spills, waste</td></tr>
+</tbody></table></div>
+<ul class="ck"><li>Say who you are calling, then who you are: "SM for Sound".</li><li>No chatter on Ch 1. Move to another channel to talk it through.</li><li>Carry a spare charged battery per radio; label radios by role.</li></ul>
+</div>
+</div>
+<div class="phs"><figure><div class="pi"><img loading="lazy" src="img/EQ-187.jpg" alt="Walkie-talkie"></div><figcaption><b><a href="../#EQ-187">Walkie-talkie</a></b>Photo: <a href="https://techwholesale.com/motorola-rmv2080/walkie-talkie/">Tech Wholesale</a></figcaption></figure><figure><div class="pi"><img loading="lazy" src="img/EQ-097.jpg" alt="Wired intercom (comms)"></div><figcaption><b><a href="../#EQ-097">Wired intercom (comms)</a></b>Photo: <a href="https://nationwidevideo.com/gear/clear-com-freespeak-ii-individual-headset-beltpack/">Nationwide Video (Clear-Com)</a></figcaption></figure><figure><div class="pi"><img loading="lazy" src="img/EQ-061.jpg" alt="DSM (downstage monitor)"></div><figcaption><b><a href="../#EQ-061">DSM (downstage monitor)</a></b>Photo: <a href="https://www.clarityexperiences.com/blog/what-is-a-confidence-monitor-why-you-should-use-one-for-your-live-events">Clarity Experiences</a></figcaption></figure></div>
+</div></section>
+
+<section class="band" id="venue"><div class="in">
+<div class="kick c-red"><i></i>Plan</div>
+<h2>Capacity is the smaller of floor space and exit width</h2>
+<div class="two">
+<div>
+<p>Work out how many people the floor holds for your layout, then how many can leave through the exits in the time allowed. The lower number is your cap.</p>
+<div class="scroll"><table><thead><tr><th>Layout</th><th>Space per person</th></tr></thead><tbody>
+<tr><td>Theatre</td><td class="n">9–10 sq ft</td></tr><tr><td>Reception, stand-up buffet</td><td class="n">8–10 sq ft</td></tr><tr><td>Seated banquet</td><td class="n">10–14 sq ft</td></tr><tr><td>Classroom</td><td class="n">15–16 sq ft</td></tr><tr><td>Open-air standing (planning figure)</td><td class="n">2 per m²</td></tr>
+</tbody></table></div>
+<p class="src">Sources: <a href="https://www.bsc.edu/facilities/guide/espg/files/assets/basic-html/page15.html">Birmingham-Southern College space guide</a> · <a href="https://stockton.gov.uk/2i-crowd-dynamics">Stockton Council crowd dynamics</a></p>
+<div class="warn">Above 4 people per m² a crowd is classed as unstable, with a risk of collapse and crushing. Plan open-air areas at 2 per m² (<a href="https://stockton.gov.uk/2i-crowd-dynamics">Stockton Council</a>). Exits are calculated at 82 people per minute per metre of exit width.</div>
+</div>
+<div>
+<div class="diag"><svg id="dens" viewBox="0 0 600 190" role="img" aria-label="Four one-metre squares showing 1, 2, 4 and 6 people per square metre. At 4 and above the crowd is unstable."></svg><figcaption>One square metre at four densities. Planning figure is 2; above 4 is unstable.</figcaption></div>
+<div class="tool" id="tCap"><h3>Venue capacity</h3>
+<div class="ti"><label for="cA">Usable floor (sq ft)<input id="cA" type="number" min="0" inputmode="numeric" value="4000"></label><label for="cL">Layout<select id="cL"><option value="9.5">Theatre</option><option value="9">Reception</option><option value="12">Banquet</option><option value="15.5">Classroom</option><option value="5.38">Standing, 2 per m²</option></select></label><label for="cE">Total exit width (m)<input id="cE" type="number" min="0" step="0.5" inputmode="decimal" value="4"></label><label for="cM">Time to leave (min)<input id="cM" type="number" min="1" inputmode="numeric" value="5"></label></div>
+<div class="out" id="cO"></div><p class="fn">Floor: area ÷ space per person. Exits: 82 people per minute per metre × width × minutes. Your local fire officer's figure always wins.</p></div>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="layouts"><div class="in">
+<div class="kick c-green"><i></i>Plan</div>
+<h2>Seven room layouts, top down</h2>
+<p>Theatre fits the most people; banquet rounds and classroom cost the most floor. In a banquet layout, half the room has to turn around to see the screen, so keep talks short or add screens (<a href="https://www.bsc.edu/facilities/guide/espg/files/assets/basic-html/page15.html">BSC space guide</a>).</p>
+<div class="cards" id="lay"></div>
+<div class="phs"><figure><div class="pi"><img loading="lazy" src="img/EQ-212.jpg" alt="Round table"></div><figcaption><b><a href="../#EQ-212">Round table</a></b>Photo: <a href="https://just4funpartyrentals.com/party-rental/60-inch-round-tables/">Just 4 Fun Party Rentals</a></figcaption></figure><figure><div class="pi"><img loading="lazy" src="img/EQ-204.jpg" alt="Conference chair"></div><figcaption><b><a href="../#EQ-204">Conference chair</a></b>Photo: <a href="https://us.amazon.com/Chairs-Desk-Attached-Space-Saving-Conference/dp/B0H6QJY256">Amazon listing</a></figcaption></figure></div>
+</div></section>
+
+<section class="band" id="site"><div class="in">
+<div class="kick c-red"><i></i>Build</div>
+<h2>A site plan puts every flow on paper before a truck arrives</h2>
+<p>A typical open-air layout. Audience enters on one side and leaves through more exits than it came in by. Services ring the crowd, and trucks and artists use a separate back route.</p>
+<div class="diag wide"><svg viewBox="0 0 1000 520" role="img" aria-label="Open-air site plan: stage at top with backstage, generator and loading behind; crowd barrier and pit in front; audience area with front-of-house mix position; toilets, water, food and first aid on the sides; entry with search lanes at the bottom; emergency exits on three sides.">
+<defs><pattern id="crowd" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="2.2" fill="currentColor" opacity=".22"/></pattern>
+<marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--green)"/></marker>
+<marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--red)"/></marker></defs>
+<rect x="20" y="20" width="960" height="480" rx="14" fill="none" stroke="currentColor" stroke-width="2"/>
+<g font-size="13" text-anchor="middle">
+<rect x="360" y="30" width="280" height="40" rx="6" fill="none" stroke="currentColor" stroke-dasharray="5 4"/><text x="500" y="55" fill="currentColor">Backstage · green room · production office</text>
+<rect x="660" y="30" width="110" height="40" rx="6" fill="var(--amber)"/><text x="715" y="55" fill="#111" font-weight="700">DG sets</text>
+<rect x="790" y="30" width="170" height="40" rx="6" fill="none" stroke="currentColor"/><text x="875" y="55" fill="currentColor">Loading · trucks</text>
+<rect x="360" y="76" width="280" height="60" rx="6" fill="var(--blue)"/><text x="500" y="112" fill="#fff" font-weight="800">STAGE</text>
+<rect x="300" y="96" width="50" height="40" rx="4" fill="none" stroke="var(--blue)" stroke-width="2"/><text x="325" y="121" fill="currentColor">PA</text>
+<rect x="650" y="96" width="50" height="40" rx="4" fill="none" stroke="var(--blue)" stroke-width="2"/><text x="675" y="121" fill="currentColor">PA</text>
+<rect x="215" y="80" width="70" height="56" rx="4" fill="none" stroke="var(--blue)" stroke-width="2"/><text x="250" y="112" fill="currentColor">LED</text>
+<rect x="715" y="80" width="70" height="56" rx="4" fill="none" stroke="var(--blue)" stroke-width="2"/><text x="750" y="112" fill="currentColor">LED</text>
+<text x="500" y="156" fill="currentColor">pit · security · medics</text>
+<path d="M330 166H670" stroke="var(--red)" stroke-width="5"/><text x="500" y="184" fill="var(--red)" font-weight="700">front-of-stage barrier</text>
+<rect x="210" y="194" width="580" height="190" rx="10" fill="url(#crowd)" stroke="currentColor" stroke-opacity=".35"/>
+<text x="500" y="226" fill="currentColor" font-weight="700">Audience · planned at 2 per m²</text>
+<rect x="455" y="300" width="90" height="44" rx="6" fill="var(--blue)"/><text x="500" y="327" fill="#fff" font-weight="700">FOH mix</text>
+<rect x="40" y="200" width="140" height="44" rx="6" fill="var(--amber)"/><text x="110" y="227" fill="#111" font-weight="700">Food &amp; bar</text>
+<rect x="40" y="256" width="140" height="44" rx="6" fill="none" stroke="currentColor"/><text x="110" y="283" fill="currentColor">Water point</text>
+<rect x="40" y="312" width="140" height="44" rx="6" fill="none" stroke="currentColor"/><text x="110" y="339" fill="currentColor">Toilets + handwash</text>
+<rect x="820" y="200" width="140" height="44" rx="6" fill="var(--red)"/><text x="890" y="227" fill="#fff" font-weight="700">First aid</text>
+<rect x="820" y="256" width="140" height="44" rx="6" fill="none" stroke="currentColor"/><text x="890" y="283" fill="currentColor">Control room</text>
+<rect x="820" y="312" width="140" height="44" rx="6" fill="none" stroke="currentColor"/><text x="890" y="339" fill="currentColor">Toilets + water</text>
+<rect x="330" y="410" width="340" height="40" rx="6" fill="var(--green)"/><text x="500" y="435" fill="#fff" font-weight="700">Entry: queue → bag check → DFMD → scan</text>
+<text x="500" y="488" fill="var(--green)" font-weight="700">Main entry</text>
+<text x="60" y="488" fill="var(--red)" font-weight="700" text-anchor="start">Emergency exit</text>
+<text x="940" y="488" fill="var(--red)" font-weight="700" text-anchor="end">Emergency exit</text>
+<text x="34" y="400" fill="var(--red)" font-weight="700" text-anchor="start">Exit</text>
+<text x="966" y="400" fill="var(--red)" font-weight="700" text-anchor="end">Exit</text>
+</g>
+<path d="M500 470V454" stroke="var(--green)" stroke-width="3" marker-end="url(#a2)"/>
+<path d="M240 384L90 476" stroke="var(--red)" stroke-width="3" marker-end="url(#a3)"/>
+<path d="M760 384L910 476" stroke="var(--red)" stroke-width="3" marker-end="url(#a3)"/>
+<path d="M210 370H30" stroke="var(--red)" stroke-width="3" marker-end="url(#a3)"/>
+<path d="M790 370H970" stroke="var(--red)" stroke-width="3" marker-end="url(#a3)"/>
+</svg><figcaption>Green: the way in. Red: the ways out. Size exits with the capacity calculator above.</figcaption></div>
+<div class="phs"><figure><div class="pi"><img loading="lazy" src="img/EQ-240.jpg" alt="Crowd barrier (Mojo)"></div><figcaption><b><a href="../#EQ-240">Crowd barrier (Mojo)</a></b>Photo: <a href="https://mojobarriers.com/crowd-control/">Mojo Barriers (manufacturer)</a></figcaption></figure><figure><div class="pi"><img loading="lazy" src="img/EQ-233.jpg" alt="Portable toilet"></div><figcaption><b><a href="../#EQ-233">Portable toilet</a></b>Photo: <a href="https://www.unitedsiteservices.com/events/sports-stadiums/">United Site Services</a></figcaption></figure><figure><div class="pi"><img loading="lazy" src="img/EQ-237.jpg" alt="Water station"></div><figcaption><b><a href="../#EQ-237">Water station</a></b>Photo: <a href="https://www.frankwater.com/buy-frank-water/refill-services/refill-for-festivals/">Frank Water</a></figcaption></figure><figure><div class="pi"><img loading="lazy" src="img/EQ-247.jpg" alt="First-aid post"></div><figcaption><b><a href="../#EQ-247">First-aid post</a></b>Photo: <a href="https://capitalbanner.com/product/custom-first-aid-tent-for-sporting-events/">Capital Banner</a></figcaption></figure></div>
+</div></section>
+
+<section class="band" id="screens"><div class="in">
+<div class="kick c-blue"><i></i>Build</div>
+<h2>Size the screen from the back row, not the stage</h2>
+<div class="two">
+<div>
+<p>The 4/6/8 rule sets the farthest seat from the screen's height: 4× the height for detailed content like spreadsheets, 6× for normal slides, 8× for video (<a href="https://www.epson.co.uk/en_GB/display-size-matters">Epson</a>). For LED walls, a common rule is that the pixel pitch in millimetres is about the closest comfortable distance in metres (<a href="https://europe.4wall.com/help/help-led-wall-viewing-distance-n-102">4Wall</a>). Barco puts the optimal distance at 2× the pitch (<a href="https://www.barco.com/en/news/2020-03-11-ledtalks-what-is-pixelpitch">Barco</a>).</p>
+<div class="diag"><svg id="scr" viewBox="0 0 560 220" role="img" aria-label="Side view: screen height H on the left, farthest viewer at 6 times H for slides."></svg><figcaption>Side view. The farthest viewer sets the minimum screen height.</figcaption></div>
+</div>
+<div class="tool" id="tScr"><h3>Screen and LED calculator</h3>
+<div class="ti"><label for="sD">Farthest seat (m)<input id="sD" type="number" min="1" step="0.5" inputmode="decimal" value="24"></label><label for="sC">Content<select id="sC"><option value="4">Detailed: data, code</option><option value="6" selected>Slides</option><option value="8">Video only</option></select></label><label for="sN">Nearest seat (m)<input id="sN" type="number" min="0.5" step="0.5" inputmode="decimal" value="4"></label></div>
+<div class="out" id="sO"></div><p class="fn">Screen height = farthest seat ÷ 4, 6 or 8. Width shown for 16:9. LED pitch: closest seat in m ≈ pitch in mm (4Wall).</p></div>
+</div>
+<div class="phs"><figure><div class="pi"><img loading="lazy" src="img/EQ-046.jpg" alt="Indoor LED wall"></div><figcaption><b><a href="../#EQ-046">Indoor LED wall</a></b>Photo: <a href="https://www.unit-led.com/stage-led-backdrop-screen">UNIT LED</a></figcaption></figure><figure><div class="pi"><img loading="lazy" src="img/EQ-057.jpg" alt="Projector"></div><figcaption><b><a href="../#EQ-057">Projector</a></b>Photo: <a href="https://docs.connect.panasonic.com/projector/products/rz990/spec/">Panasonic (manufacturer)</a></figcaption></figure><figure><div class="pi"><img loading="lazy" src="img/EQ-060.jpg" alt="Confidence monitor"></div><figcaption><b><a href="../#EQ-060">Confidence monitor</a></b>Photo: <a href="https://newyorkteleprompterrentals.com/confidence-monitors-direct-view-prompters/">NY Teleprompter Rentals</a></figcaption></figure><figure><div class="pi"><img loading="lazy" src="img/EQ-001.jpg" alt="Modular stage deck"></div><figcaption><b><a href="../#EQ-001">Modular stage deck</a></b>Photo: <a href="https://www.proxdirect.com/products/view/-StageQ-16x32ft-Portable-Stage-Platform-Package-with-16-Decks-Event-Staging-System-28-48-Height-XSQ-16X32PKG48">ProX Direct</a></figcaption></figure></div>
+</div></section>
+
+<section class="band" id="sound"><div class="in">
+<div class="kick c-blue"><i></i>Build</div>
+<h2>Sound is a chain, and every link can fail</h2>
+<p>Every voice and instrument goes from a microphone to the stagebox, down a multicore or network cable to the front-of-house desk, through a processor that tunes the speakers to the room, to the amplifiers and the PA. A second mix goes back to the stage so performers can hear themselves.</p>
+<div class="diag wide"><svg viewBox="0 0 980 230" role="img" aria-label="Audio signal flow: microphones and DI boxes to stagebox, to front-of-house console, to speaker processor, to amplifiers, to main PA; console also feeds monitor mix to wedges and in-ears, and a record or stream feed.">
+<defs><marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="currentColor"/></marker></defs>
+<g font-size="13" text-anchor="middle">
+<g fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#a4)"><path d="M140 70H186"/><path d="M296 70H352"/><path d="M482 70H528"/><path d="M638 70H684"/><path d="M794 70H836"/><path d="M417 92V146"/><path d="M482 60C520 20 900 20 902 44"/></g>
+<rect x="20" y="40" width="120" height="60" rx="8" fill="none" stroke="currentColor" stroke-width="2"/><text x="80" y="66" fill="currentColor" font-weight="700">Mics, DI</text><text x="80" y="86" fill="currentColor">on stage</text>
+<rect x="190" y="40" width="106" height="60" rx="8" fill="none" stroke="currentColor" stroke-width="2"/><text x="243" y="76" fill="currentColor" font-weight="700">Stagebox</text>
+<rect x="356" y="40" width="126" height="60" rx="8" fill="var(--blue)"/><text x="419" y="66" fill="#fff" font-weight="800">FOH console</text><text x="419" y="86" fill="#fff">the mix</text>
+<rect x="532" y="40" width="106" height="60" rx="8" fill="none" stroke="currentColor" stroke-width="2"/><text x="585" y="66" fill="currentColor" font-weight="700">Processor</text><text x="585" y="86" fill="currentColor">tunes PA</text>
+<rect x="688" y="40" width="106" height="60" rx="8" fill="none" stroke="currentColor" stroke-width="2"/><text x="741" y="76" fill="currentColor" font-weight="700">Amplifiers</text>
+<rect x="840" y="46" width="124" height="54" rx="8" fill="var(--blue)"/><text x="902" y="78" fill="#fff" font-weight="800">Main PA</text>
+<rect x="340" y="150" width="160" height="56" rx="8" fill="none" stroke="var(--amber)" stroke-width="2.5"/><text x="420" y="174" fill="currentColor" font-weight="700">Monitor mix</text><text x="420" y="194" fill="currentColor">wedges, in-ears</text>
+<text x="690" y="22" fill="currentColor">record / stream feed</text>
+<text x="168" y="62" fill="currentColor" font-size="12">XLR</text><text x="324" y="62" fill="currentColor" font-size="12">multicore</text>
+</g></svg><figcaption>On a digital desk, the stagebox and console usually talk over one network cable instead of a heavy multicore.</figcaption></div>
+<div class="facts">
+<div class="fact"><b>Line array</b><span>for long rooms and outdoor crowds: many boxes hung in a curve throw sound evenly to the back.</span></div>
+<div class="fact"><b>Point source</b><span>for halls up to a few hundred people: speakers on stands either side of the stage.</span></div>
+<div class="fact"><b>Front and out fills</b><span>small speakers that cover the first rows and the sides the main PA misses.</span></div>
+</div>
+<div class="phs"><figure><div class="pi"><img loading="lazy" src="img/EQ-073.jpg" alt="Line array"></div><figcaption><b><a href="../#EQ-073">Line array</a></b>Photo: <a href="https://www.l-acoustics.com/press-releases/l-acoustics-k1-and-k2-are-good-things-for-dan-shays-first-headlining-us-arena-tour/">L-Acoustics (manufacturer)</a></figcaption></figure><figure><div class="pi"><img loading="lazy" src="img/EQ-081.jpg" alt="FOH mixing console"></div><figcaption><b><a href="../#EQ-081">FOH mixing console</a></b>Photo: <a href="https://www.sweetwater.com/store/detail/CL5--yamaha-cl5-digital-mixer">Sweetwater (Yamaha CL5)</a></figcaption></figure><figure><div class="pi"><img loading="lazy" src="img/EQ-084.jpg" alt="Handheld wireless mic"></div><figcaption><b><a href="../#EQ-084">Handheld wireless mic</a></b>Photo: <a href="https://www.shure.com/en-US/products/wireless-systems/ulx-d_digital_wireless/ulxd2_sm58">Shure (manufacturer)</a></figcaption></figure><figure><div class="pi"><img loading="lazy" src="img/EQ-083.jpg" alt="Stagebox"></div><figcaption><b><a href="../#EQ-083">Stagebox</a></b>Photo: <a href="https://www.rentex.com/rental-products/yamaha-rio3224-d-remote-stage-box/">Rentex (Yamaha Rio3224-D)</a></figcaption></figure></div>
+</div></section>
+
+<section class="band" id="light"><div class="in">
+<div class="kick c-blue"><i></i>Build</div>
+<h2>Light the speaker for the camera first, then for the show</h2>
+<div class="two">
+<div class="diag"><svg viewBox="0 0 480 300" role="img" aria-label="Top view of a speaker lit by a key light at about 45 degrees on one side, a softer fill light on the other side, and a back light behind to separate them from the backdrop.">
+<defs><marker id="a5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--amber)"/></marker></defs>
+<rect x="60" y="20" width="360" height="22" rx="4" fill="none" stroke="currentColor"/><text x="240" y="36" font-size="13" text-anchor="middle" fill="currentColor">backdrop / LED</text>
+<circle cx="240" cy="140" r="22" fill="var(--blue)"/><text x="240" y="184" font-size="13" text-anchor="middle" fill="currentColor" font-weight="700">speaker</text>
+<g stroke="var(--amber)" stroke-width="3" fill="none" marker-end="url(#a5)"><path d="M90 270L210 166"/><path d="M400 270L272 166"/><path d="M240 60V112"/></g>
+<g font-size="13" fill="currentColor" text-anchor="middle"><circle cx="80" cy="280" r="12" fill="var(--amber)"/><text x="80" y="256" font-weight="800">Key</text><circle cx="410" cy="280" r="12" fill="var(--amber)" opacity=".55"/><text x="410" y="256" font-weight="700">Fill</text><circle cx="240" cy="54" r="10" fill="var(--amber)"/><text x="292" y="72">Back</text></g>
+<text x="240" y="292" font-size="13" text-anchor="middle" fill="currentColor">camera and audience</text>
+</svg><figcaption>Key from the front at about 45°, a softer fill from the other side, and a back light to lift the speaker off the screen.</figcaption></div>
+<div>
+<ul class="ck"><li>Front light comes first: profiles from the truss or the back of the hall, aimed at the marks where people stand.</li><li>Keep faces brighter than the LED wall behind them, or the camera exposes for the wall and faces go dark.</li><li>Match colour temperature across fixtures so skin doesn't turn two colours on stream.</li><li>Effects (moving heads, beams, haze) come after faces are lit, never instead.</li><li>Haze sets off smoke detectors in many venues. Get written permission first.</li></ul>
+</div>
+</div>
+<div class="phs"><figure><div class="pi"><img loading="lazy" src="img/EQ-108.jpg" alt="Profile spotlight"></div><figcaption><b><a href="../#EQ-108">Profile spotlight</a></b>Photo: <a href="https://www.fullcompass.com/prod/133606-etc-source-four-14degree-750w-ellipsoidal-with-14-degree-lens-edison-connector">Full Compass (ETC Source Four)</a></figcaption></figure><figure><div class="pi"><img loading="lazy" src="img/EQ-103.jpg" alt="LED PAR"></div><figcaption><b><a href="../#EQ-103">LED PAR</a></b>Photo: <a href="https://www.sweetwater.com/store/detail/FXPAR6--chauvet-dj-fxpar-6-effect-par-fixture">Sweetwater</a></figcaption></figure><figure><div class="pi"><img loading="lazy" src="img/EQ-104.jpg" alt="Moving head beam"></div><figcaption><b><a href="../#EQ-104">Moving head beam</a></b>Photo: <a href="https://afterglowlighting.net/shop/moving-lights/megapointe/">Afterglow Lighting (Robe MegaPointe)</a></figcaption></figure><figure><div class="pi"><img loading="lazy" src="img/EQ-120.jpg" alt="Lighting console"></div><figcaption><b><a href="../#EQ-120">Lighting console</a></b>Photo: <a href="https://shop.solotech.com/products/ma-lighting-grandma3-full-size-console">Solotech</a></figcaption></figure></div>
+</div></section>
+
+<section class="band" id="power"><div class="in">
+<div class="kick c-blue"><i></i>Build</div>
+<h2>Size the generator from the load, then leave headroom</h2>
+<div class="two rev">
+<div class="tool" id="tPow"><h3>DG set sizing</h3>
+<div class="ti"><label for="pS">Sound (kW)<input id="pS" type="number" min="0" inputmode="decimal" value="20"></label><label for="pL">Lights (kW)<input id="pL" type="number" min="0" inputmode="decimal" value="30"></label><label for="pV">LED and video (kW)<input id="pV" type="number" min="0" inputmode="decimal" value="25"></label><label for="pF">F&amp;B, AC, other (kW)<input id="pF" type="number" min="0" inputmode="decimal" value="15"></label></div>
+<div class="out" id="pO"></div><p class="fn">kVA = kW ÷ 0.8 power factor. Generators are commonly sized to run at no more than 70–80% of rating. Ask the vendor to check starting surges and to supply a backup set for the show-critical load.</p></div>
+<div>
+<p>Most generators are rated at 0.8 power factor, so a 100 kVA set gives about 80 kW of usable power (<a href="https://www.atlascopco.com/en-ae/construction-equipment/resources/generators-guide/what-size-generator-do-i-need">Atlas Copco</a>). Keep a reserve so the set doesn't run above 70–80% of its rating (<a href="https://blog.hercrentals.com/?p=2562">Herc Rentals</a>).</p>
+<div class="diag"><svg viewBox="0 0 520 210" role="img" aria-label="Power distribution: generator to main distribution board, then separate lines to sound, lights, video and F&B, with an earth pit connected to the generator and board.">
+<defs><marker id="a6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="currentColor"/></marker></defs>
+<g font-size="13" text-anchor="middle">
+<rect x="14" y="74" width="110" height="56" rx="8" fill="var(--amber)"/><text x="69" y="100" fill="#111" font-weight="800">DG set</text><text x="69" y="118" fill="#111">+ backup</text>
+<rect x="170" y="74" width="110" height="56" rx="8" fill="none" stroke="currentColor" stroke-width="2"/><text x="225" y="100" fill="currentColor" font-weight="700">Main distro</text><text x="225" y="118" fill="currentColor">breakers</text>
+<g fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#a6)"><path d="M124 102H166"/><path d="M280 90L346 30"/><path d="M280 98L346 78"/><path d="M280 106L346 126"/><path d="M280 114L346 174"/></g>
+<g fill="currentColor"><text x="410" y="36">Sound (clean line)</text><text x="410" y="84">Lights</text><text x="410" y="132">LED and video</text><text x="410" y="180">F&amp;B, AC, other</text></g>
+<path d="M69 130V176H225V130" fill="none" stroke="var(--green)" stroke-width="2.5"/><text x="147" y="198" fill="var(--green)" font-weight="700">earth pit</text>
+</g></svg><figcaption>Keep sound on its own line so lighting dimmers don't put a hum in the PA.</figcaption></div>
+</div>
+</div>
+<div class="phs"><figure><div class="pi"><img loading="lazy" src="img/EQ-136.jpg" alt="DG set (silent generator)"></div><figcaption><b><a href="../#EQ-136">DG set (silent generator)</a></b>Photo: <a href="https://bazargpt.com/product/kirloskar-250-kva-koel-green-diesel-generator-canopy-1202049">BazarGPT listing (Kirloskar 250 kVA)</a></figcaption></figure><figure><div class="pi"><img loading="lazy" src="img/EQ-139.jpg" alt="Power distribution board"></div><figcaption><b><a href="../#EQ-139">Power distribution board</a></b>Photo: <a href="https://shootblue.tv/products/63a-3ph-3-x-32a-6-x-16a-distribution-box/">Shoot Blue</a></figcaption></figure><figure><div class="pi"><img loading="lazy" src="img/EQ-148.jpg" alt="Cable ramp"></div><figcaption><b><a href="../#EQ-148">Cable ramp</a></b>Photo: <a href="https://www.industrialproducts.com/checkers-safety-group-heavy-duty-yellow-jacket-cable-protectors1.html">Industrial Products (Checkers Yellow Jacket)</a></figcaption></figure><figure><div class="pi"><img loading="lazy" src="img/EQ-147.jpg" alt="Earthing / grounding"></div><figcaption><b><a href="../#EQ-147">Earthing / grounding</a></b>Diagram. Photo: <a href="https://sgpower.co.in/blog/pure-copper-vs-copper-bonded-vs-gi-chemical-earthing-electrode">SG Power (India)</a></figcaption></figure></div>
+</div></section>
+
+<section class="band" id="stream"><div class="in">
+<div class="kick c-blue"><i></i>Show</div>
+<h2>A stream is only as good as its upload</h2>
+<p>Cameras feed a switcher, which feeds an encoder, which sends one stream over the internet. Keep a second internet path ready: a separate broadband line or a bonded cellular unit.</p>
+<div class="diag wide"><svg viewBox="0 0 960 200" role="img" aria-label="Stream signal flow: cameras, slides and audio into the video switcher, then to an encoder, then over a wired line with bonded cellular backup to the streaming platform; an ISO recorder records each camera.">
+<defs><marker id="a7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="currentColor"/></marker></defs>
+<g font-size="13" text-anchor="middle">
+<g fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#a7)"><path d="M140 44L226 84"/><path d="M140 100H226"/><path d="M140 156L226 116"/><path d="M356 100H412"/><path d="M532 92L598 60"/><path d="M532 108L598 146"/><path d="M738 60L804 92"/><path d="M738 146L804 108"/><path d="M290 130V160"/></g>
+<rect x="20" y="22" width="120" height="44" rx="8" fill="none" stroke="currentColor" stroke-width="2"/><text x="80" y="49" fill="currentColor">Cameras</text>
+<rect x="20" y="78" width="120" height="44" rx="8" fill="none" stroke="currentColor" stroke-width="2"/><text x="80" y="105" fill="currentColor">Slides, videos</text>
+<rect x="20" y="134" width="120" height="44" rx="8" fill="none" stroke="currentColor" stroke-width="2"/><text x="80" y="161" fill="currentColor">Audio from FOH</text>
+<rect x="230" y="70" width="126" height="60" rx="8" fill="var(--blue)"/><text x="293" y="105" fill="#fff" font-weight="800">Switcher</text>
+<rect x="416" y="70" width="116" height="60" rx="8" fill="none" stroke="var(--blue)" stroke-width="2.5"/><text x="474" y="105" fill="currentColor" font-weight="700">Encoder</text>
+<rect x="602" y="34" width="136" height="44" rx="8" fill="var(--green)"/><text x="670" y="61" fill="#fff" font-weight="700">Wired line</text>
+<rect x="602" y="124" width="136" height="44" rx="8" fill="none" stroke="var(--green)" stroke-width="2.5"/><text x="670" y="151" fill="currentColor">Bonded 4G/5G</text>
+<rect x="808" y="70" width="132" height="60" rx="8" fill="var(--red)"/><text x="874" y="105" fill="#fff" font-weight="800">Platform</text>
+<text x="290" y="180" fill="currentColor">ISO recorder</text>
+</g></svg><figcaption>Record every camera separately (ISO) so you can recut the session after the event.</figcaption></div>
+<div class="two">
+<div>
+<h3>YouTube's recommended bitrates</h3>
+<div class="scroll"><table><thead><tr><th>Stream</th><th>Video bitrate</th></tr></thead><tbody>
+<tr><td>1080p, 60 fps</td><td class="n">12 Mbps</td></tr><tr><td>1080p, 30 fps</td><td class="n">10 Mbps</td></tr><tr><td>720p, 60 fps</td><td class="n">6 Mbps</td></tr><tr><td>720p, 30 fps</td><td class="n">4 Mbps</td></tr>
+</tbody></table></div>
+<p class="src">Table as listed by <a href="https://support.restream.io/en/articles/9033499-youtube-bitrate-settings">Restream</a>. Set the keyframe interval to 2 seconds and never above 4 (<a href="https://support.google.com/youtube/answer/2853702">YouTube Help</a>).</p>
+</div>
+<div><h3>Before you go live</h3><ul class="ck"><li>Run a speed test on the actual line at the venue, at the time of day you'll stream.</li><li>Run a private test stream with audio and movement, like the real show.</li><li>Watch stream health during the event; one person owns it.</li><li>Remote speakers join on a wired laptop with a headset, never on venue Wi-Fi.</li></ul></div>
+</div>
+<div class="phs"><figure><div class="pi"><img loading="lazy" src="img/EQ-293.jpg" alt="Multi-camera kit"></div><figcaption><b><a href="../#EQ-293">Multi-camera kit</a></b>Photo: <a href="https://www.blackmagicdesign.com/products/atemtelevisionstudio">Blackmagic Design (manufacturer)</a></figcaption></figure><figure><div class="pi"><img loading="lazy" src="img/EQ-065.jpg" alt="Video switcher"></div><figcaption><b><a href="../#EQ-065">Video switcher</a></b>Photo: <a href="https://www.blackmagicdesign.com/products/atemconstellation">Blackmagic Design (manufacturer)</a></figcaption></figure><figure><div class="pi"><img loading="lazy" src="img/EQ-294.jpg" alt="Hardware encoder"></div><figcaption><b><a href="../#EQ-294">Hardware encoder</a></b>Photo: <a href="https://teradek.com/products/prism-flex-mk-ii-encoder">Teradek (manufacturer)</a></figcaption></figure><figure><div class="pi"><img loading="lazy" src="img/EQ-296.jpg" alt="Bonded cellular unit"></div><figcaption><b><a href="../#EQ-296">Bonded cellular unit</a></b>Photo: <a href="https://www.liveu.tv/products/create/lu800">LiveU (manufacturer)</a></figcaption></figure></div>
+</div></section>
+
+<section class="band" id="entry"><div class="in">
+<div class="kick c-amber"><i></i>Show</div>
+<h2>Entry lanes decide how long people stand outside</h2>
+<div class="two">
+<div>
+<p>Stadium guidance plans 660 people per entry point per hour (<a href="https://sgsa.org.uk/wp-content/uploads/2024/02/Worked-Example-A-Football-and-Rugby.pdf">Sports Grounds Safety Authority</a>). A registration desk with badge printing is far slower, so time your own desk at a dry run and put that number below.</p>
+<div class="diag"><svg viewBox="0 0 540 120" role="img" aria-label="Entry flow: queue, bag check, metal detector, ticket scan, badge or wristband, into the hall.">
+<defs><marker id="a8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="currentColor"/></marker></defs>
+<path d="M30 60H510" stroke="var(--green)" stroke-width="8" stroke-linecap="round"/>
+<g font-size="13" text-anchor="middle">
+<g fill="var(--bg)" stroke="currentColor" stroke-width="4"><circle cx="40" cy="60" r="11"/><circle cx="134" cy="60" r="11"/><circle cx="228" cy="60" r="11"/><circle cx="322" cy="60" r="11"/><circle cx="416" cy="60" r="11"/><circle cx="500" cy="60" r="11"/></g>
+<g fill="currentColor"><text x="40" y="36">Queue</text><text x="134" y="96">Bag check</text><text x="228" y="36">DFMD</text><text x="322" y="96">Scan</text><text x="416" y="36">Badge</text><text x="500" y="96" font-weight="800">Hall</text></g>
+</g></svg><figcaption>Put search before the scan, so people who are turned away never reach the desk.</figcaption></div>
+</div>
+<div class="tool" id="tEnt"><h3>How many lanes</h3>
+<div class="ti"><label for="eN">People arriving<input id="eN" type="number" min="0" inputmode="numeric" value="600"></label><label for="eW">Arrival window (min)<input id="eW" type="number" min="5" inputmode="numeric" value="45"></label><label for="eR">People per lane per hour<input id="eR" type="number" min="10" inputmode="numeric" value="240"></label></div>
+<div class="out" id="eO"></div><p class="fn">Lanes = arrivals per hour ÷ lane rate. Example rate of 240 per hour is one person every 15 seconds; measure your own desk. Add a lane for walk-ins and problems.</p></div>
+</div>
+<div class="phs"><figure><div class="pi"><img loading="lazy" src="img/EQ-180.jpg" alt="Registration desk"></div><figcaption><b><a href="../#EQ-180">Registration desk</a></b>Photo: <a href="https://www.isanet.org/News/ID/4684/On-Site-Convention-Registration-Check-In">International Studies Association</a></figcaption></figure><figure><div class="pi"><img loading="lazy" src="img/EQ-182.jpg" alt="QR scanner"></div><figcaption><b><a href="../#EQ-182">QR scanner</a></b>Photo: <a href="https://www.amazon.com/DS2208-SR-Barcode-Scanner-Handheld-Standard/dp/B0D63JC1TZ">Amazon (Zebra DS2208)</a></figcaption></figure><figure><div class="pi"><img loading="lazy" src="img/EQ-185.jpg" alt="Queue stanchion"></div><figcaption><b><a href="../#EQ-185">Queue stanchion</a></b>Photo: <a href="https://usweight.com/products/post-and-rope-silver-stanchion-u2140">US Weight</a></figcaption></figure><figure><div class="pi"><img loading="lazy" src="img/EQ-241.jpg" alt="DFMD"></div><figcaption><b><a href="../#EQ-241">DFMD</a></b>Photo: <a href="https://www.secureye.com/product/s-dfmdm-multi-zone-door-frame-metal-detectors-high-sensitivity-security-screening">Secureye (India)</a></figcaption></figure></div>
+</div></section>
+
+<section class="band" id="safety"><div class="in">
+<div class="kick c-red"><i></i>Permits</div>
+<h2>Safety is planned on paper and proved on the day</h2>
+<p>The Ministry of Information and Broadcasting notes that one event can need 10 to 15 separate clearances (<a href="https://mib.gov.in/sites/default/files/2026-04/streamlining-licensing-and-permissions.pdf">MIB, 2026</a>). Rules differ by state; start early and keep copies on site.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Permission</th><th>Needed when</th><th>From</th></tr></thead><tbody>
+<tr><td data-l="Permission">Police NOC</td><td data-l="When">Public or large gatherings, crowd and traffic impact</td><td data-l="From">Local police, commissioner's office</td></tr>
+<tr><td data-l="Permission">Traffic police NOC</td><td data-l="When">Parking, road diversions, drop-off zones</td><td data-l="From">Traffic police</td></tr>
+<tr><td data-l="Permission">Fire NOC</td><td data-l="When">Venue and every temporary structure; open grounds need a fire tender on site</td><td data-l="From">Fire department</td></tr>
+<tr><td data-l="Permission">Loudspeaker permission</td><td data-l="When">Any amplified sound. Not allowed 10 pm–6 am outside closed premises</td><td data-l="From">Police or designated authority</td></tr>
+<tr><td data-l="Permission">PPL licence</td><td data-l="When">Playing recorded music</td><td data-l="From">Phonographic Performance Ltd</td></tr>
+<tr><td data-l="Permission">IPRS licence</td><td data-l="When">Performing or playing songs (the compositions)</td><td data-l="From">Indian Performing Right Society</td></tr>
+<tr><td data-l="Permission">Excise licence</td><td data-l="When">Serving alcohol; temporary or day licence</td><td data-l="From">State excise department</td></tr>
+<tr><td data-l="Permission">Caterer's FSSAI licence</td><td data-l="When">Food served; check it on FoSCoS</td><td data-l="From">FSSAI, held by the caterer</td></tr>
+</tbody></table></div>
+<p class="src">Sources: <a href="https://cnm.fr/wp-content/uploads/2025/02/FFI-Licences-necessaires-pour-organiser-un-evenement-en-Inde-03.2022-anglais.pdf">FFI licence list for events in India</a> · <a href="https://www.caclubindia.com/articles/comprehensive-guide-to-event-management-business-registration-compliance-in-india-53242.asp">CAclubindia</a> · <a href="https://www.scconline.com/blog/post/2017/04/18/use-of-loudspeaker-or-public-address-system-prohibited-from-10-pm-to-6-am/">Noise Rules 2000, Rule 5</a> · <a href="https://blog.petpooja.com/templates-checklist/fssai-catering-checklist/">Petpooja FSSAI checklist</a></p>
+<h3>What the big shows teach</h3>
+<div class="cards">
+<div class="case"><span class="tag" style="background:var(--red)">Bengaluru, June 2025</span><h4>A crowd far larger than planned</h4><p>11 people died in a stampede outside Chinnaswamy Stadium during RCB's victory celebrations. An estimated 2–3 lakh people gathered and only 79 police were deployed for crowd control. The inquiry commission found the stadium's design and structure unsuitable for high-attendance events.</p><p class="src"><a href="https://www.deccanherald.com/india/karnataka/stampede-panel-says-no-to-big-events-at-chinnaswamy-stadium-3643027">Deccan Herald</a></p><p><b>Lesson:</b> plan for the crowd that will come, not the one with tickets, and keep the outside of the venue in the plan.</p></div>
+<div class="case"><span class="tag" style="background:var(--red)">Houston, Nov 2021</span><h4>No one owned the stop button</h4><p>Ten people died in a crowd crush at Astroworld. The Texas task force found the festival ran over its permitted occupancy, and the show went on for another half hour after a mass-casualty incident was declared. It called for one on-site command group with clear triggers to halt a show.</p><p class="src"><a href="https://www.kut.org/news/2022-04-20/abbotts-concert-safety-task-force-identifies-key-factors-that-led-to-astroworld-incident">KUT</a> · <a href="https://digital-release.thehill.com/?p=3273578">The Hill</a></p><p><b>Lesson:</b> write down who can stop the show, and what makes them do it.</p></div>
+<div class="case"><span class="tag" style="background:var(--green)">Ahmedabad, Jan 2025</span><h4>Coldplay: transport was part of the show</h4><p>About 15,000 staff covered event management, security, logistics and volunteers, and organisers worked with government bodies to extend metro services and run special trains. Ahmedabad Metro carried 2,13,735 passengers on 25 January and 1,91,529 on 26 January, with no adverse incidents reported.</p><p class="src"><a href="https://www.ey.com/content/dam/ey-unified-site/ey-com/en-in/insights/media-entertainment/ey-india-s-rising-concert-economy.pdf">EY-Parthenon and BookMyShow</a> · <a href="https://english.gujaratsamachar.com/news/gujarat/coldplay-concert-creates-history-for-ahmedabad-metro-over-4-lakh-take-train-to-stadium">Gujarat Samachar</a></p><p><b>Lesson:</b> getting people in and home is part of the production plan.</p></div>
+</div>
+<h3>Welfare numbers</h3>
+<div class="facts">
+<div class="fact"><b>1 per 100</b><span>female toilets; 1 per 500 male plus 1 urinal per 150</span><small>For a typical local event. <a href="https://www.thepurpleguide.co.uk/sanitation">The Purple Guide</a></small></div>
+<div class="fact"><b>2 L</b><span>free drinking water per person for all-day events, or 500 ml per hour, whichever is more</span><small>One outlet per 500 people. <a href="https://nt.gov.au/industry/hospitality/water-public-events">NT Government</a></small></div>
+<div class="fact"><b>1 per 5</b><span>handwash units per portable toilet block</span><small><a href="https://www.aberdeencity.gov.uk/media/9612">Aberdeen City Council</a></small></div>
+</div>
+<div class="phs"><figure><div class="pi"><img loading="lazy" src="img/EQ-249.jpg" alt="AED"></div><figcaption><b><a href="../#EQ-249">AED</a></b>Photo: <a href="https://www.heartsmart.com/philips-heartstart-onsite-aed-defibrillator-p">HeartSmart (Philips HeartStart)</a></figcaption></figure><figure><div class="pi"><img loading="lazy" src="img/EQ-252.jpg" alt="Fire extinguisher"></div><figcaption><b><a href="../#EQ-252">Fire extinguisher</a></b>Photo: <a href="https://nicofire.com/blog/co2-vs-abc-fire-extinguisher">Nicofire</a></figcaption></figure><figure><div class="pi"><img loading="lazy" src="img/EQ-253.jpg" alt="Evacuation signage"></div><figcaption><b><a href="../#EQ-253">Evacuation signage</a></b>Photo: <a href="https://www.ebay.com/itm/261094431535">eBay listing</a></figcaption></figure><figure><div class="pi"><img loading="lazy" src="img/EQ-250.jpg" alt="BLS ambulance"></div><figcaption><b><a href="../#EQ-250">BLS ambulance</a></b>Photo: <a href="https://auto.economictimes.indiatimes.com/news/commercial-vehicle/mhcv/force-motors-delivers-over-1000-traveller-ambulances-to-andhra-pradesh-government/76728529">ET Auto (Force Traveller ambulance)</a></figcaption></figure></div>
+</div></section>
+
+<section class="band" id="food"><div class="in">
+<div class="kick c-amber"><i></i>Show</div>
+<h2>Feed the room you expect, not the RSVP list</h2>
+<div class="two">
+<div>
+<div class="scroll"><table><thead><tr><th>Item</th><th>Plan per person</th></tr></thead><tbody>
+<tr><td>Canapés with drinks</td><td class="n">4–5</td></tr><tr><td>Canapés as the meal</td><td class="n">10–14</td></tr><tr><td>Buffet starters, one hour</td><td class="n">6–8</td></tr><tr><td>Self-serve buffet buffer</td><td class="n">+10–15%</td></tr><tr><td>Tea or coffee</td><td class="n">1–2 / hour</td></tr>
+</tbody></table></div>
+<p class="src"><a href="https://www.foodandhome.co.za/?p=2521">Food &amp; Home</a> · <a href="https://argo.webstaurantstore.com/article/1013/catering-portion-size-guide.html">WebstaurantStore</a> · <a href="https://www.almanac.com/content/party-planner-cooking-crowd">Almanac</a> · <a href="https://www.dummies.com/article/home-auto-hobbies/food-drink/holiday-meals-entertaining/parties-celebrations/how-much-to-cook-when-you-cook-for-a-crowd-191184/">Dummies</a></p>
+<ul class="ck"><li>Mark every dish veg or non-veg, and label Jain, vegan and common allergens.</li><li>Ask the caterer for their FSSAI licence number and check it on FoSCoS.</li><li>Hot food travels in insulated carriers; agree the cooking site and travel time.</li><li>Separate wet, dry and recyclable bins at every counter.</li></ul>
+</div>
+<div class="tool" id="tFood"><h3>Food and drink calculator</h3>
+<div class="ti"><label for="fN">Guests expected<input id="fN" type="number" min="0" inputmode="numeric" value="150"></label><label for="fH">Hours<input id="fH" type="number" min="0.5" step="0.5" inputmode="decimal" value="3"></label><label for="fS">Food<select id="fS"><option value="drinks">Snacks with drinks</option><option value="meal">Snacks as the meal</option><option value="buffet">Buffet meal</option><option value="plated">Plated meal</option></select></label><label for="fB">Bar<select id="fB"><option value="0">No bar</option><option value="50">Busy bar</option><option value="100">Simple bar</option></select></label></div>
+<div class="out" id="fO"></div><p class="fn">Servers: buffet and passed 1 per 30, plated 1 per 10 (<a href="https://www.cmu.edu/dining/catering/catering-policies-page-2026.pdf">Carnegie Mellon</a>). Bar 1 per 50 (<a href="https://marcomm.wharton.upenn.edu/wp-content/uploads/2016/03/Food_and_Beverage_Service_Questionnaire.pdf">Wharton</a>) to 1 per 100. Water at least 500 ml per person per hour (NT Government).</p></div>
+</div>
+<div class="phs"><figure><div class="pi"><img loading="lazy" src="img/EQ-257.jpg" alt="Chafing dish"></div><figcaption><b><a href="../#EQ-257">Chafing dish</a></b>Photo: <a href="https://www.amazon.com/Chafing-Versatile-Oven-Safe-Service-Assembly/dp/B0FD3QYWWL">Amazon listing</a></figcaption></figure><figure><div class="pi"><img loading="lazy" src="img/EQ-216.jpg" alt="Buffet table"></div><figcaption><b><a href="../#EQ-216">Buffet table</a></b>Photo: <a href="https://gplann.com/blog/how-many-buffet-tables-for-50-guests-a-practical-event-rental-guide/">GPLANN Event Rentals</a></figcaption></figure><figure><div class="pi"><img loading="lazy" src="img/EQ-217.jpg" alt="Bar counter"></div><figcaption><b><a href="../#EQ-217">Bar counter</a></b>Photo: <a href="https://bartendersvipmix.com/portable-bars/">Bartenders VIP Mix</a></figcaption></figure><figure><div class="pi"><img loading="lazy" src="img/EQ-266.jpg" alt="Insulated food transport"></div><figcaption><b><a href="../#EQ-266">Insulated food transport</a></b>Photo: <a href="https://www.webstaurantstore.com/cambro-upc300615-ultra-pan-carrier-charcoal-gray-front-loading-insulated-food-pan-carrier-with-handles/214UPC300GY.html">WebstaurantStore (Cambro)</a></figcaption></figure></div>
+</div></section>
+
+<section class="band" id="print"><div class="in">
+<div class="kick c-amber"><i></i>Book</div>
+<h2>Print files fail on three things: resolution, colour and bleed</h2>
+<div class="two">
+<div class="diag"><svg viewBox="0 0 460 280" role="img" aria-label="Print file layers: outer bleed area, the trim line where it is cut, and the safe zone inside where all text must stay.">
+<rect x="20" y="20" width="420" height="240" fill="var(--amber)" opacity=".35"/>
+<rect x="44" y="44" width="372" height="192" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="7 5"/>
+<rect x="74" y="74" width="312" height="132" fill="none" stroke="var(--green)" stroke-width="2.5"/>
+<g font-size="13" fill="currentColor"><text x="28" y="36">Bleed: 3–6 mm past the cut</text><text x="52" y="62">Trim line (where it's cut)</text><text x="230" y="146" text-anchor="middle" fill="var(--green)" font-weight="800">Safe zone: all text and logos</text></g>
+</svg><figcaption>Extend the background into the bleed; keep every word inside the safe zone.</figcaption></div>
+<div>
+<div class="scroll"><table><thead><tr><th>Seen from</th><th>Resolution at final size</th></tr></thead><tbody>
+<tr><td>6 m or more (outdoor banner)</td><td class="n">50–100 PPI</td></tr><tr><td>1.5–3 m (standee, backdrop)</td><td class="n">100–150 PPI</td></tr><tr><td>1–1.5 m (poster)</td><td class="n">150–200 PPI</td></tr>
+</tbody></table></div>
+<p class="src"><a href="https://www.hp.com/in-en/tech-takes/printers/how-to/large-format-printing-best-practices.html">HP large-format best practices</a></p>
+<ul class="ck"><li>CMYK, not RGB, and PDF (PDF/X-4 if the printer takes it) with fonts outlined.</li><li>Matte lamination on anything filmed under lights.</li><li>Under about 24 T-shirts or full-colour art: DTF or DTG. Big runs of a simple logo: screen print (<a href="https://www.customink.com/blog/?p=25568">CustomInk</a>).</li><li>Collect T-shirt sizes in the RSVP form and add a buffer for exchanges.</li></ul>
+</div>
+</div>
+<div class="phs"><figure><div class="pi"><img loading="lazy" src="img/EQ-157.jpg" alt="Fabric / SEG backdrop"></div><figcaption><b><a href="../#EQ-157">Fabric / SEG backdrop</a></b>Photo: <a href="https://www.displayshopusa.com/aspen-fabric-frames/aspen-SEG-fabric-backdrop-display-20-wide">Display Shop USA</a></figcaption></figure><figure><div class="pi"><img loading="lazy" src="img/EQ-305.jpg" alt="Star flex"></div><figcaption><b><a href="../#EQ-305">Star flex</a></b>Photo: <a href="http://madrasprints.com/star-black-flex-printing-in-chennai">Madrasprints</a></figcaption></figure><figure><div class="pi"><img loading="lazy" src="img/EQ-154.jpg" alt="Rigid standee"></div><figcaption><b><a href="../#EQ-154">Rigid standee</a></b>Photo: <a href="https://orchiddigitals.com/easel-standee/">Orchid Digitals (Pune)</a></figcaption></figure><figure><div class="pi"><img loading="lazy" src="img/EQ-174.jpg" alt="Lanyard"></div><figcaption><b><a href="../#EQ-174">Lanyard</a></b>Photo: <a href="https://www.contrado.com/custom-lanyard-and-card-holder">Contrado</a></figcaption></figure></div>
+</div></section>
+
+<section class="band" id="day"><div class="in">
+<div class="kick c-amber"><i></i>Show day</div>
+<h2>A sample show day for a 7 pm evening event</h2>
+<p>Sample times for a hotel ballroom talk with dinner. Big outdoor builds start one or more days earlier.</p>
+<div class="two">
+<ol class="sched">
+<li><time>8:00</time><div><b>Load-in</b><span>Truss, stage, LED first; then sound and lights; cable ramps as cables go down.</span></div></li>
+<li><time>11:00</time><div><b>Power on</b><span>Test each distro line before connecting kit.</span></div></li>
+<li><time>13:00</time><div><b>Branding and furniture</b><span>Backdrop, standees, wayfinding; chairs to the floor plan, aisles clear.</span></div></li>
+<li><time>15:00</time><div><b>Sound check and slides</b><span>Every mic at full-room volume; every video with audio.</span></div></li>
+<li><time>16:30</time><div><b>Tech run</b><span>Every walk-on, handover and video, start to end.</span></div></li>
+<li><time>17:30</time><div><b>Crew briefing</b><span>Timings, positions, channels, exits, first aid, who stops the show.</span></div></li>
+<li><time>18:00</time><div><b>Doors</b><span>Registration open, barriers set, live scan count.</span></div></li>
+<li><time>19:00</time><div><b>Show</b><span>SM calls cues; overruns come out of the next segment, not the end.</span></div></li>
+<li><time>21:00</time><div><b>Dinner and close</b><span>Clear exit instructions; staff at doors and parking.</span></div></li>
+<li><time>22:30</time><div><b>Load-out and handover</b><span>Branding first, then AV, then structure; signed venue handover.</span></div></li>
+</ol>
+<div>
+<h3>Run-of-show template</h3>
+<div class="scroll"><table id="ros"><thead><tr><th>Time</th><th>Segment</th><th>On stage</th><th>Needs</th></tr></thead><tbody>
+<tr><td class="n">19:00</td><td>Walk-in music, lights down</td><td>–</td><td>Loop video on LED</td></tr>
+<tr><td class="n">19:05</td><td>Host welcome</td><td>Host</td><td>Handheld 1, lectern light</td></tr>
+<tr><td class="n">19:12</td><td>Keynote</td><td>Speaker A</td><td>Lapel 1, slides, clicker, timer</td></tr>
+<tr><td class="n">19:40</td><td>Panel</td><td>Moderator + 3</td><td>4 chairs, 4 handhelds, water</td></tr>
+<tr><td class="n">20:20</td><td>Audience Q&amp;A</td><td>Moderator</td><td>2 roving mics, runners</td></tr>
+<tr><td class="n">20:40</td><td>Close and dinner call</td><td>Host</td><td>Sponsor slide, house lights up</td></tr>
+</tbody></table></div>
+<button class="copy" id="cpy">Copy table for a spreadsheet</button>
+<p class="fn" id="cpyMsg" aria-live="polite"></p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="learn"><div class="in">
+<div class="kick c-green"><i></i>Review</div>
+<h2>Watch and read next</h2>
+<p>Hand-picked videos and references. Red links are videos; black ones are written guides.</p>
+<div class="vids">
+<a href="https://www.youtube.com/watch?v=XKDmaZfC4FE"><i class="pl"></i><div><b>Main stage setup: 8 hours in 2 minutes</b><span>YouTube timelapse, Nerdapalooza 2013</span></div></a>
+<a href="https://youtube.com/shorts/OWzkIauGsyM"><i class="pl"></i><div><b>Luke Combs 360° stage build timelapse</b><span>YouTube short, via Hypebot</span></div></a>
+<a href="https://www.youtube.com/watch?v=oJbNmzySv3E"><i class="pl"></i><div><b>Intro to stage management, with a show being called</b><span>Bass Performance Hall</span></div></a>
+<a href="https://www.youtube.com/watch?v=878EMtfgl6g"><i class="pl"></i><div><b>Arena line array system walk-through</b><span>YouTube</span></div></a>
+<a href="https://www.youtube.com/watch?v=e71idYwFrLM"><i class="pl"></i><div><b>A sound system for a million people</b><span>Presidential inauguration PA, YouTube</span></div></a>
+<a href="https://www.youtube.com/watch?v=bP_jwOgZiFQ"><i class="pl"></i><div><b>FOH mixing mistakes new engineers make</b><span>Dave Rat</span></div></a>
+<a href="https://www.youtube.com/watch?v=_lB8e9OY0-U"><i class="pl"></i><div><b>Why crowded shows sound dull</b><span>Dave Rat on heat and sound</span></div></a>
+<a href="https://www.dbaudio.com/global/en/education/tutorials/by-product/v-series-and-y-series/"><i class="pl"></i><div><b>Rigging a line array, step by step</b><span>d&amp;b audiotechnik tutorials</span></div></a>
+<a href="https://gkstill.com/Support/crowd-density/CrowdDensity-1.html"><i class="pl rd"></i><div><b>What crowd density looks like</b><span>Prof. G. Keith Still</span></div></a>
+<a href="https://www.thepurpleguide.co.uk/"><i class="pl rd"></i><div><b>The Purple Guide to event safety</b><span>UK industry guidance</span></div></a>
+<a href="https://mib.gov.in/sites/default/files/2026-04/streamlining-licensing-and-permissions.pdf"><i class="pl rd"></i><div><b>Streamlining live-event licences</b><span>Ministry of I&amp;B, 2026</span></div></a>
+<a href="https://www.iimb.ac.in/sites/default/files/2025-06/hard-lessons-behind-India-deadly-stampedes.pdf"><i class="pl rd"></i><div><b>The hard lessons behind India's stampedes</b><span>IIM Bangalore, 2025</span></div></a>
+<a href="https://www.ey.com/content/dam/ey-unified-site/ey-com/en-in/insights/media-entertainment/ey-india-s-rising-concert-economy.pdf"><i class="pl rd"></i><div><b>India's rising concert economy</b><span>EY-Parthenon and BookMyShow</span></div></a>
+<a href="https://www.hp.com/in-en/tech-takes/printers/how-to/large-format-printing-best-practices.html"><i class="pl rd"></i><div><b>Large-format printing best practices</b><span>HP</span></div></a>
+<a href="https://support.google.com/youtube/answer/2853702"><i class="pl rd"></i><div><b>Live encoder settings and bitrates</b><span>YouTube Help</span></div></a>
+<a href="https://www.barco.com/en/news/2020-03-11-ledtalks-what-is-pixelpitch"><i class="pl rd"></i><div><b>Pixel pitch and viewing distance</b><span>Barco</span></div></a>
+</div>
+<h3>Glossary</h3>
+<div class="gloss" id="gloss"></div>
+</div></section>
+
+<footer><div class="in">
+<p>Sources are linked beside every number and were checked on 2 December 2026. Rules of thumb are starting points: your venue, fire officer, police and vendors have the final word. Photos come from the Event Gear Library; each one is credited and links to the page it came from.</p>
+</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const f=x=>Math.round(x).toLocaleString('en-IN');
+const C=(v,l,s)=>`<div><b>${v}</b><small>${l}${s?'<br>'+s:''}</small></div>`;
+/* metro */
+const ST=[['Brief','formats','green'],['Plan','timeline','green'],['Venue','venue','green'],['Permits','safety','red'],['Book','print','amber'],['Build','screens','blue'],['Show','day','amber'],['Strike','day','blue'],['Review','learn','green']];
+const mbox=$('metro').parentNode;
+const drawM=()=>{const v=mbox.clientWidth<640,n=ST.length,sv=$('metro');let s='';
+if(!v){const x0=70,x1=1170,dx=(x1-x0)/(n-1);sv.setAttribute('viewBox','0 0 1240 250');
+for(let i=0;i<n-1;i++)s+=`<line x1="${x0+i*dx}" y1="110" x2="${x0+(i+1)*dx}" y2="110" stroke="var(--${ST[i+1][2]})" stroke-width="14" stroke-linecap="round"/>`;
+ST.forEach(([t,h],i)=>{const x=x0+i*dx,up=i%2===0;s+=`<a href="#${h}" aria-label="${t}"><circle class="st" cx="${x}" cy="110" r="17" fill="var(--bg)" stroke="var(--ink)" stroke-width="5"/><text x="${x}" y="${up?72:160}" text-anchor="middle" font-size="22" font-weight="800" fill="currentColor">${t}</text></a>`});
+s+=`<text x="${x0}" y="215" font-size="15" fill="var(--mut)">12 weeks out</text><text x="${x1}" y="215" font-size="15" fill="var(--mut)" text-anchor="end">1 week after</text>`;}
+else{const y0=24,dy=46,H=y0*2+dy*(n-1);sv.setAttribute('viewBox',`0 0 340 ${H}`);
+for(let i=0;i<n-1;i++)s+=`<line x1="40" y1="${y0+i*dy}" x2="40" y2="${y0+(i+1)*dy}" stroke="var(--${ST[i+1][2]})" stroke-width="12" stroke-linecap="round"/>`;
+ST.forEach(([t,h],i)=>{const y=y0+i*dy;s+=`<a href="#${h}" aria-label="${t}"><circle class="st" cx="40" cy="${y}" r="13" fill="var(--bg)" stroke="var(--ink)" stroke-width="4.5"/><text x="70" y="${y+7}" font-size="20" font-weight="800" fill="currentColor">${t}</text></a>`});
+s+=`<text x="330" y="${y0+6}" font-size="14" fill="var(--mut)" text-anchor="end">12 weeks out</text><text x="330" y="${y0+dy*(n-1)+6}" font-size="14" fill="var(--mut)" text-anchor="end">1 week after</text>`;}
+sv.innerHTML=s};
+const mro=new ResizeObserver(drawM);mro.observe(mbox);drawM();
+/* gantt */
+const G=[['Brief and budget',-12,-10,'green'],['Venue',-10,-7,'green'],['Permits',-8,-1,'red'],['Production vendors',-8,-4,'blue'],['Food and drink',-6,-1,'amber'],['Print and merch',-5,-1,'amber'],['Run-of-show',-4,0,'blue'],['Attendee reminders',-1,0,'green'],['Build and show',-0.3,0,'blue'],['Wrap and review',0,1,'green']];
+{const a=-12,b=1,p=v=>100*(v-a)/(b-a);$('gantt').innerHTML=G.map(([t,s,e,c])=>`<div class="gr"><span>${t}</span><div class="gt"><i style="left:${p(s)}%;width:${Math.max(1.2,p(e)-p(s))}%;background:var(--${c})"></i></div></div>`).join('')+`<div class="gax"><div></div><div><span>12 wks</span><span>8</span><span>4</span><span>Show</span><span>+1</span></div></div>`;}
+/* formats */
+const FM=[['Talk or meetup','30–300 people, one stage, short segments.','Theatre or cabaret','Point-source PA, 2–4 mics, projector or LED, front light','Host, SM, AV operator, 1 volunteer per 50 guests'],['Workshop','Hands-on, people at tables for hours.','Classroom or banquet rounds','Lapel mic, screens visible from every table, power at every table, Wi-Fi load-tested','Facilitator, helpers who walk the floor'],['Buildathon or hackathon','Teams build for a day or more, then demo.','Team tables plus a demo stage','Heavy power and Wi-Fi, demo laptop switch, judging timer, food through the night','Mentors, tech desk, judges, overnight shift'],['Conference','Several tracks, sponsor booths, lots of movement.','Theatre halls plus expo floor','Each hall a mini show; confidence monitors, stream or recording, badge printing','PM per hall, stage managers, registration team'],['Mixer or networking','Standing, talking, light food.','Reception with cocktail tables','Background music below talking level, warm light, one mic for 2-minute welcome','Hosts who introduce people'],['Gala dinner','Seated, plated, awards.','Banquet rounds','Stage, LED, walk-up music, followspot, award trays','Show caller, waiters at 1 per 10, escorts for winners'],['Exhibition','Booths, footfall, lead capture.','Shell scheme aisles','Booth power, lighting, lead scanners, storage and loading schedule','Floor manager, exhibitor desk'],['Concert or festival','Standing crowds, big PA, long hours outdoors.','Open site, barrier, pit','Line array, delay towers, LED, generators, barriers, toilets, water, medical','Production, security, medics, crowd managers']];
+$('fmt').innerHTML=FM.map(([t,d,l,k,p])=>`<div class="card"><h4>${t}</h4><p>${d}</p><dl><dt>Layout</dt><dd>${l}</dd><dt>Kit</dt><dd>${k}</dd><dt>Crew</dt><dd>${p}</dd></dl></div>`).join('');
+/* layouts */
+const LY=[['Theatre','Rows facing the stage. Most people per square foot; no writing surface.','9–10 sq ft'],['Classroom','Rows of tables facing forward. For note-taking and laptops.','15–16 sq ft'],['Banquet rounds','Round tables of 8 to 10. For meals; half the room turns to see the screen.','10–14 sq ft'],['Cabaret','Rounds with the stage side left open, so everyone faces forward.','More than banquet'],['U-shape','Tables in a U. For discussion with up to about 30 people.','Space-hungry'],['Boardroom','One long table. For small decision meetings.','Small groups'],['Reception','Standing with cocktail tables. For mixers.','8–10 sq ft']];
+const lsvg=n=>{let s='';const st=`<rect x="70" y="8" width="100" height="10" rx="2" fill="var(--blue)"/>`;
+if(n===0)for(let r=0;r<5;r++)for(let c=0;c<10;c++)s+=`<rect x="${30+c*18+(c>4?12:0)}" y="${32+r*16}" width="11" height="9" rx="2" fill="currentColor"/>`;
+if(n===1)for(let r=0;r<4;r++){s+=`<rect x="30" y="${34+r*20}" width="84" height="6" fill="var(--amber)"/><rect x="126" y="${34+r*20}" width="84" height="6" fill="var(--amber)"/>`;for(let c=0;c<5;c++){s+=`<circle cx="${38+c*17}" cy="${46+r*20}" r="3.5" fill="currentColor"/><circle cx="${134+c*17}" cy="${46+r*20}" r="3.5" fill="currentColor"/>`}}
+if(n===2||n===3)for(let r=0;r<2;r++)for(let c=0;c<3;c++){const x=60+c*60,y=50+r*40;s+=`<circle cx="${x}" cy="${y}" r="12" fill="var(--amber)"/>`;for(let k=0;k<8;k++){const a=k/8*Math.PI*2;if(n===3&&Math.sin(a)<-0.3)continue;s+=`<circle cx="${x+18*Math.cos(a)}" cy="${y+18*Math.sin(a)}" r="3.5" fill="currentColor"/>`}}
+if(n===4){s+=`<path d="M60 36V100H180V36" fill="none" stroke="var(--amber)" stroke-width="8"/>`;for(let k=0;k<5;k++)s+=`<circle cx="48" cy="${42+k*13}" r="3.5" fill="currentColor"/><circle cx="192" cy="${42+k*13}" r="3.5" fill="currentColor"/>`;for(let k=0;k<7;k++)s+=`<circle cx="${72+k*16}" cy="112" r="3.5" fill="currentColor"/>`}
+if(n===5){s+=`<rect x="50" y="52" width="140" height="30" rx="6" fill="var(--amber)"/>`;for(let k=0;k<6;k++)s+=`<circle cx="${62+k*23}" cy="44" r="3.5" fill="currentColor"/><circle cx="${62+k*23}" cy="90" r="3.5" fill="currentColor"/>`;s+=`<circle cx="42" cy="67" r="3.5" fill="currentColor"/><circle cx="198" cy="67" r="3.5" fill="currentColor"/>`}
+if(n===6){[[60,50],[130,44],[190,70],[90,96],[160,104]].forEach(([x,y])=>{s+=`<circle cx="${x}" cy="${y}" r="7" fill="var(--amber)"/>`;for(let k=0;k<3;k++){const a=k/3*Math.PI*2+.4;s+=`<circle cx="${x+15*Math.cos(a)}" cy="${y+15*Math.sin(a)}" r="3.5" fill="currentColor"/>`}})}
+return `<svg viewBox="0 0 240 124" role="img" aria-label="Top view of ${LY[n][0]} layout">${st}${s}</svg>`};
+$('lay').innerHTML=LY.map((l,i)=>`<div class="card"><div style="background:var(--soft);border-radius:8px;padding:6px;margin-bottom:10px">${lsvg(i)}</div><h4>${l[0]}</h4><p>${l[1]}</p><dl><dt>Space</dt><dd>${l[2]}</dd></dl></div>`).join('');
+/* density */
+{let s='';[1,2,4,6].forEach((n,i)=>{const x=20+i*148;s+=`<rect x="${x}" y="20" width="120" height="120" fill="none" stroke="${n>=4?'var(--red)':'currentColor'}" stroke-width="2"/>`;let seed=7+n*13;const r=()=>{seed=seed*16807%2147483647;return seed/2147483647};const k=Math.ceil(Math.sqrt(n));for(let j=0;j<n;j++){const cx=x+(j%k+.5)*120/k+(r()-.5)*12,cy=20+(Math.floor(j/k)+.5)*120/k+(r()-.5)*12;s+=`<circle cx="${cx}" cy="${cy}" r="${Math.min(22,48/k)}" fill="${n>=4?'var(--red)':'var(--green)'}" opacity=".85"/>`}s+=`<text x="${x+60}" y="164" text-anchor="middle" font-size="15" font-weight="800" fill="currentColor">${n} per m²</text><text x="${x+60}" y="182" text-anchor="middle" font-size="13" fill="currentColor">${n===2?'planning figure':n>=4?'unstable':'free movement'}</text>`});$('dens').innerHTML=s;}
+/* screen side view */
+{let s=`<rect x="30" y="40" width="14" height="110" fill="var(--blue)"/><path d="M22 40V150" stroke="currentColor"/><text x="14" y="100" font-size="13" fill="currentColor" text-anchor="middle" transform="rotate(-90 14 100)">H</text><path d="M44 170H500" stroke="currentColor" stroke-dasharray="4 4"/>`;
+[[4,'data'],[6,'slides'],[8,'video']].forEach(([m,t],i)=>{const x=44+m*56;s+=`<circle cx="${x}" cy="150" r="9" fill="${m===6?'var(--blue)':'currentColor'}" opacity="${m===6?1:.45}"/><text x="${x}" y="196" text-anchor="middle" font-size="13" fill="currentColor" font-weight="${m===6?800:400}">${m}×H ${t}</text>`});s+=`<text x="300" y="30" font-size="13" fill="currentColor" text-anchor="middle">farthest viewer distance</text>`;$('scr').innerHTML=s;}
+/* tools */
+const wire=(ids,fn)=>{const els=ids.map($);const go=()=>fn(els.map(e=>e.value));els.forEach(e=>{e.oninput=go;e.onchange=go});go()};
+wire(['rN','rT'],([n,t])=>{n=Math.max(0,+n||0);$('rO').innerHTML=t==='free'?C(f(n*.72),'expected, median')+C(`${f(n*.6)}–${f(n*.75)}`,'first free event'):C(f(n*.83),'expected, median')});
+wire(['cA','cL','cE','cM'],([a,l,e,m])=>{a=+a||0;const fl=a/(+l),ex=82*(+e||0)*(+m||0);$('cO').innerHTML=C(f(fl),'fit on the floor')+C(f(ex),'can exit in time')+C(f(Math.min(fl,ex)),'your cap','the lower one')});
+wire(['sD','sC','sN'],([d,c,n])=>{d=+d||0;const h=d/(+c),w=h*16/9;const pp=Math.max(1,+n||0);$('sO').innerHTML=C(`${h.toFixed(1)} m`,'min screen height')+C(`${w.toFixed(1)} m`,'width at 16:9')+C(`P${pp<=2?pp.toFixed(1):Math.floor(pp)}`,'coarsest LED pitch','for the nearest seat')});
+wire(['pS','pL','pV','pF'],v=>{const kw=v.reduce((s,x)=>s+(+x||0),0),kva=kw/.8;$('pO').innerHTML=C(`${f(kw)} kW`,'total load')+C(`${f(kva)} kVA`,'at 0.8 power factor')+C(`${f(kva/.8)} kVA`,'set size at 80% loading','plus a backup set')});
+wire(['eN','eW','eR'],([n,w,r])=>{n=+n||0;const ph=n/((+w||1)/60),l=Math.ceil(ph/(+r||1));$('eO').innerHTML=C(f(ph),'arrivals per hour')+C(f(l),'lanes needed')+C(f(l+1),'lanes to open','one spare')});
+wire(['fN','fH','fS','fB'],([n,h,s,b])=>{n=Math.max(0,+n||0);h=Math.max(0,+h||0);b=+b;let o='';if(s==='drinks')o+=C(`${f(n*4)}–${f(n*5)}`,'canapé pieces');if(s==='meal')o+=C(`${f(n*10)}–${f(n*14)}`,'canapé pieces');if(s==='buffet')o+=C(f(n*1.15),'buffet covers','+15% self-serve');if(s==='plated')o+=C(f(n),'plated covers');o+=C(`${f(n*h)}–${f(n*h*2)}`,'tea or coffee cups');o+=C(`${f(n*h*.5)} L`,'drinking water',`${Math.max(1,Math.ceil(n/500))} water point(s)`);o+=C(f(Math.ceil(n/(s==='plated'?10:30))),'servers');if(b)o+=C(f(Math.ceil(n/b)),'bartenders');$('fO').innerHTML=o});
+/* copy */
+$('cpy').onclick=()=>{const t=[...$('ros').rows].map(r=>[...r.cells].map(c=>c.textContent).join('\t')).join('\n');const done=m=>$('cpyMsg').textContent=m;try{navigator.clipboard.writeText(t).then(()=>done('Copied. Paste into Google Sheets or Excel.'),()=>done('Copy was blocked here. Select the table and copy it.'))}catch(e){done('Copy was blocked here. Select the table and copy it.')}};
+/* glossary */
+const GL=[['BOQ','Bill of quantities: every item, size, quantity and days, used to compare quotes.'],['Call sheet','Who arrives when, with phone numbers, for every vendor and crew member.'],['DFMD','Door-frame metal detector at entry.'],['DG set','Diesel generator, rated in kVA.'],['DSM','Downstage monitor: a screen at the stage edge that speakers read from.'],['FOH','Front of house: the mix position in the audience, or the audience side as a whole.'],['ISO recording','Recording each camera separately so the event can be re-edited.'],['Load-in, load-out','Bringing kit in and taking it out. Also called build and strike.'],['NOC','No-objection certificate from an authority.'],['Pixel pitch','Distance between LED pixels in mm. Smaller is sharper and dearer.'],['Run-of-show','Minute-by-minute plan of the show with who is on stage and what they need.'],['SEG','Silicone-edge fabric graphic that pushes into an aluminium frame.'],['SM','Stage manager: runs the show and calls cues.'],['Stagebox','Box on stage where mics plug in, linked to the desk.'],['Truss','Aluminium frame that holds lights, screens and speakers in the air.']];
+$('gloss').innerHTML=GL.map(([t,d])=>`<div><b>${t}</b><span>${d}</span></div>`).join('');
+}
+</script>
+</body>
+</html>
